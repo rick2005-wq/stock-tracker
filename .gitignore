@@ -1,0 +1,7 @@
+node_modules
+dist
+release
+dist-electron
+android/app/build/
+android/.gradle/
+android/app/src/main/assets/public/

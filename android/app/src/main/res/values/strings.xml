@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StockVault</string>
+    <string name="title_activity_main">StockVault</string>
+    <string name="package_name">com.stockvault.app</string>
+    <string name="custom_url_scheme">com.stockvault.app</string>
+</resources>

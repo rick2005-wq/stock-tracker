@@ -1,0 +1,91 @@
+{
+    "name": "stock-tracker",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "main": "electron/main.js",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "electron:dev": "concurrently \"vite\" \"cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+        "electron:prebuild": "powershell -Command \"Get-Process -Name StockVault,electron -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+        "electron:build": "npm run electron:prebuild && vite build && electron-builder",
+        "cap:sync": "vite build && npx cap sync",
+        "cap:android": "vite build && npx cap sync && npx cap open android"
+    },
+    "build": {
+        "appId": "com.stockvault.app",
+        "productName": "StockVault",
+        "asar": true,
+        "asarUnpack": [],
+        "compression": "maximum",
+        "afterPack": "electron/afterPack.js",
+        "removePackageScripts": true,
+        "nodeGypRebuild": false,
+        "electronLanguages": [
+            "en-US"
+        ],
+        "extraMetadata": {
+            "dependencies": {}
+        },
+        "directories": {
+            "output": "release"
+        },
+        "files": [
+            "dist/**/*",
+            "electron/**/*",
+            "!node_modules/**/*",
+            "!**/*.map",
+            "!**/*.d.ts",
+            "!**/*.md",
+            "!**/*.txt",
+            "!**/.git/**",
+            "!**/test/**",
+            "!**/tests/**",
+            "!**/spec/**",
+            "!**/__tests__/**",
+            "!**/coverage/**",
+            "!**/docs/**",
+            "!**/example/**",
+            "!**/examples/**"
+        ],
+        "win": {
+            "icon": "electron/icon.png",
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ]
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "perMachine": false,
+            "deleteAppDataOnUninstall": false
+        }
+    },
+    "dependencies": {
+        "canvas-confetti": "^1.9.4",
+        "lucide-react": "^0.400.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "recharts": "^2.12.7",
+        "uuid": "^10.0.0"
+    },
+    "devDependencies": {
+        "@capacitor/android": "^6.0.0",
+        "@capacitor/cli": "^6.0.0",
+        "@capacitor/core": "^6.0.0",
+        "@vitejs/plugin-react": "^4.3.1",
+        "concurrently": "^8.2.2",
+        "cross-env": "^7.0.3",
+        "electron": "^31.0.0",
+        "electron-builder": "^24.13.3",
+        "terser": "^5.36.0",
+        "vite": "^5.3.4"
+    }
+}
